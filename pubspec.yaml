@@ -18,7 +18,7 @@ dependencies:
   shimmer:
   image_picker:
   url_launcher:
-  connectivity_plus:
+  connectivity_plus: ^6.0.0
   cached_network_image:
   flutter_native_splash:
   smooth_page_indicator:
@@ -33,17 +33,18 @@ dependencies:
 
   # Product Specific
   readmore:
-  carousel_slider:
+  carousel_slider: ^5.0.0
   flutter_rating_bar:
   capped_progress_indicator:
 
   #Firebase
-  firebase_core:
-  firebase_auth:
-  cloud_firestore:
-  firebase_storage:
+  firebase_core: ^4.6.0
+  firebase_auth: ^6.3.0
+  cloud_firestore: ^6.2.0
+  firebase_storage: ^13.2.0
 
   google_sign_in:
+  grpc: ^5.1.0
 
 dev_dependencies:
   flutter_test:

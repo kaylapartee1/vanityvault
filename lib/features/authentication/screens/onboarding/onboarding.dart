@@ -7,6 +7,7 @@ import '../../controllers/onboarding/onboarding_controller.dart';
 import 'widgets/onboarding_dot_navigation.dart';
 import 'widgets/onboarding_page.dart';
 import 'widgets/onboarding_skip.dart';
+import 'widgets/onboarding_next_button.dart';
 
 class OnBoardingScreen extends StatelessWidget {
   const OnBoardingScreen({super.key});
@@ -48,7 +49,8 @@ class OnBoardingScreen extends StatelessWidget {
           const OnBoardingDotNavigation(),
 
           /// CircularButton
-          const OnBoardingDotNavigation(),
+          /// CircularButton
+          const OnBoardingNextButton(),
         ],
       ),
     );

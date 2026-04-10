@@ -107,5 +107,17 @@ class ProductRepository extends GetxController {
   }
 
   /// Upload products to the Cloud Firebase
-  Future<void> uploadDummyData(List<ProductModel> products) async {}
+Future<void> uploadDummyData(List<ProductModel> products) async {
+    try {
+      for (var product in products) {
+        await _db.collection('Products').doc(product.id).set(product.toJson());
+      }
+    } on FirebaseException catch (e) {
+      throw ZFirebaseException(e.code).message;
+    } on PlatformException catch (e) {
+      throw ZPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong! Please try again.';
+    }
+  }
 }

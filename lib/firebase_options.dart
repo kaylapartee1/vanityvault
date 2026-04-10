@@ -57,21 +57,20 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBpaQx9F3CK9iEvfcUA2WDc5EhLJ_B0Ak4',
-    appId: '1:826073515394:android:79ead606414503f90c3b9b',
-    messagingSenderId: '826073515394',
-    projectId: 'zedxecommerce',
-    storageBucket: 'zedxecommerce.appspot.com',
+    apiKey: 'AIzaSyBBaWemRfeddS7lIMaDaYAoWKjvPnMdy4c',
+    appId: '1:203445780902:android:89da00e47860cd48958f67',
+    messagingSenderId: '203445780902',
+    projectId: 'capstone-87a88',
+    storageBucket: 'capstone-87a88.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCBuh21SLZ8uXts2T78-fkSzKffGJCzWg8',
-    appId: '1:826073515394:ios:d31ba2e55b5a49560c3b9b',
-    messagingSenderId: '826073515394',
-    projectId: 'zedxecommerce',
-    storageBucket: 'zedxecommerce.appspot.com',
-    androidClientId: '826073515394-n93kkas3u11f8ifmenktgjcfgafqnbmg.apps.googleusercontent.com',
-    iosClientId: '826073515394-d975dlpt21qoobqlcnhgqf1e5094ho4a.apps.googleusercontent.com',
+    apiKey: 'AIzaSyCJXkKBhMU9JH-uqB846u0Sxf7HOngVS6M',
+    appId: '1:203445780902:ios:c6605606f882ef77958f67',
+    messagingSenderId: '203445780902',
+    projectId: 'capstone-87a88',
+    storageBucket: 'capstone-87a88.firebasestorage.app',
     iosBundleId: 'com.zedki7.zedxEcommerce',
   );
+
 }

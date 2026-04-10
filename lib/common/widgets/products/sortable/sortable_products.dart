@@ -26,7 +26,7 @@ class ZSortableProducts extends StatelessWidget {
         /// Filter Dropdown menu
         DropdownButtonFormField(
           decoration: const InputDecoration(prefixIcon: Icon(Iconsax.sort)),
-          value: allProductsController.selectedSortOption.value,
+          initialValue: allProductsController.selectedSortOption.value,
           onChanged: (value) {
             allProductsController.sortProducts(value!);
           },

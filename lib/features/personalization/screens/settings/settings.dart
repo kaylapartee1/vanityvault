@@ -13,6 +13,9 @@ import '../../../../utils/constants/sizes.dart';
 import '../../../shop/screens/orders/orders.dart';
 import '../address/address.dart';
 import '../profile/profile.dart';
+import '../../../../data/dummy_data.dart';
+import '../../../../data/repositories/categories/category_repository.dart';
+import '../../../../data/repositories/products/product_repository.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -68,8 +71,16 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: ZSizes.spaceBtwSections),
                   const ZSectionHeading(title: 'App Settings', showActionButton: false),
                   const SizedBox(height: ZSizes.spaceBtwItems),
-                  const ZSettingMenuTile(icon: Iconsax.document_upload, title: 'Load Data', subtitle: 'Upload Data to your Cloud Firebase'),
                   ZSettingMenuTile(
+                    icon: Iconsax.document_upload, 
+                    title: 'Load Data', 
+                    subtitle: 'Upload Data to your Cloud Firebase',
+                    onTap: () async {
+                      await CategoryRepository.instance.uploadDummyData(ZDummyData.categories);
+                      await ProductRepository.instance.uploadDummyData(ZDummyData.products);
+                    },
+                  ),   
+                  ZSettingMenuTile(                 
                     icon: Iconsax.location,
                     title: 'Geolocation',
                     subtitle: 'Set recommendation based on location',
