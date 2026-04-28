@@ -30,8 +30,8 @@ class ZCategoryTab extends StatelessWidget {
           child: Column(
             children: [
               /// Brands
-              CategoryBrands(category: category),
-              const SizedBox(height: ZSizes.spaceBtwItems),
+              /// CategoryBrands(category: category),
+              /// const SizedBox(height: ZSizes.spaceBtwItems),
 
               /// Products
               FutureBuilder(

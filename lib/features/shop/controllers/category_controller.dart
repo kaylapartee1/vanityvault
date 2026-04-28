@@ -56,7 +56,7 @@ class CategoryController extends GetxController {
       final products = await ProductRepository.instance.getProductsForCategory(categoryId: categoryId, limit: limit);
       return products;
     } catch (e) {
-      ZLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());
+      print('getCategoryProducts error: $e');
       return [];
     }
   }

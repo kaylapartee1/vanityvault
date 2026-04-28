@@ -10,7 +10,7 @@ class BrandController extends GetxController {
   static BrandController get instance => Get.find();
 
   RxBool isLoading = true.obs;
-  final brandRepository = Get.put(BrandRepository());
+  final brandRepository = Get.find<BrandRepository>();
   final RxList<BrandModel> allBrands = <BrandModel>[].obs;
   final RxList<BrandModel> featuredBrands = <BrandModel>[].obs;
 
@@ -23,15 +23,16 @@ class BrandController extends GetxController {
   /// Load Brands
   Future<void> getFeaturedBrands() async {
     try {
+      
       isLoading.value = true;
-
       final brands = await brandRepository.getAllBrands();
-
+      print('Brands fetched: ${brands.length}');
       allBrands.assignAll(brands);
-
       featuredBrands.assignAll(allBrands.where((brand) => brand.isFeatured ?? false).take(4));
     } catch (e) {
-      ZLoaders.errorSnackBar(title: 'Oh Snap!', message: e.toString());
+      print('Brand fetch error: $e');
+    } finally {
+      isLoading.value = false;
     }
   }
 

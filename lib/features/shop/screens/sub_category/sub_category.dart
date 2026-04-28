@@ -33,59 +33,28 @@ class SubCategoriesScreen extends StatelessWidget {
               const ZRoundedImage(imageUrl: ZImages.promoBanner3, width: double.infinity),
               const SizedBox(height: ZSizes.spaceBtwSections),
 
-              /// Sub-Categories
+              /// Products
               FutureBuilder(
-                future: categoryController.getSubCategories(category.id),
+                future: categoryController.getCategoryProducts(categoryId: category.id, limit: -1),
                 builder: (context, snapshot) {
                   const loader = ZHorizontalProductShimmer();
                   final widget = ZCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader);
-
                   if (widget != null) return widget;
-
-                  final subCategories = snapshot.data!;
-
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: subCategories.length,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (_, index) {
-                      final subCategory = subCategories[index];
-                      return FutureBuilder(
-                          future: categoryController.getCategoryProducts(categoryId: subCategory.id),
-                          builder: (context, snapshot) {
-                            final widget = ZCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader);
-
-                            if (widget != null) return widget;
-
-                            final products = snapshot.data!;
-                            return Column(
-                              children: [
-                                /// Heading
-                                ZSectionHeading(
-                                  title: subCategory.name,
-                                  onPressed: () => Get.to(
-                                    () => AllProductsScreen(
-                                      title: subCategory.name,
-                                      futureMethod: categoryController.getCategoryProducts(categoryId: subCategory.id, limit: -1),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: ZSizes.spaceBtwItems / 2),
-
-                                SizedBox(
-                                  height: 120,
-                                  child: ListView.separated(
-                                    itemCount: products.length,
-                                    scrollDirection: Axis.horizontal,
-                                    itemBuilder: (context, index) => ZProductCardHorizontal(product: products[index]),
-                                    separatorBuilder: (context, index) => const SizedBox(width: ZSizes.spaceBtwItems),
-                                  ),
-                                ),
-                                const SizedBox(height: ZSizes.spaceBtwSections),
-                              ],
-                            );
-                          });
-                    },
+                  final products = snapshot.data!;
+                  return Column(
+                    children: [
+                      ZSectionHeading(title: category.name + " Products", showActionButton: false),
+                      const SizedBox(height: ZSizes.spaceBtwItems),
+                      SizedBox(
+                        height: 120,
+                        child: ListView.separated(
+                          itemCount: products.length,
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context, index) => ZProductCardHorizontal(product: products[index]),
+                          separatorBuilder: (context, index) => const SizedBox(width: ZSizes.spaceBtwItems),
+                        ),
+                      ),
+                    ],
                   );
                 },
               ),

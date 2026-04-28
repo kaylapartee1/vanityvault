@@ -8,6 +8,7 @@ import '../../../../common/widgets/list_tiles/setting_menu_tile.dart';
 import '../../../../common/widgets/list_tiles/user_profile_tile.dart';
 import '../../../../common/widgets/texts/section_heading.dart';
 import '../../../../data/repositories/authentication/authentication_repository.dart';
+import '../../../../data/repositories/brands/brand_repository.dart';
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../shop/screens/orders/orders.dart';
@@ -16,6 +17,7 @@ import '../profile/profile.dart';
 import '../../../../data/dummy_data.dart';
 import '../../../../data/repositories/categories/category_repository.dart';
 import '../../../../data/repositories/products/product_repository.dart';
+import '../../../../data/repositories/banners/banner_repository.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -78,6 +80,8 @@ class SettingsScreen extends StatelessWidget {
                     onTap: () async {
                       await CategoryRepository.instance.uploadDummyData(ZDummyData.categories);
                       await ProductRepository.instance.uploadDummyData(ZDummyData.products);
+                      await BannerRepository.instance.uploadDummyData(ZDummyData.banners);
+                      await BrandRepository.instance.uploadDummyData(ZDummyData.brands);
                     },
                   ),   
                   ZSettingMenuTile(                 

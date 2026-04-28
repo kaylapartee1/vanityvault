@@ -38,7 +38,7 @@ class ZSortableProducts extends StatelessWidget {
 
         /// Products
         Obx(() => ZGridLayout(
-              itemCount: products.length,
+              itemCount: allProductsController.products.length,
               itemBuilder: (_, index) => ZProductCardVertical(product: allProductsController.products[index]),
             )),
       ],

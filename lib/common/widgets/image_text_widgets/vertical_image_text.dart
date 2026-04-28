@@ -39,7 +39,7 @@ class ZVerticalImageText extends StatelessWidget {
               padding: ZSizes.sm * 1.4,
               isNetworkImage: isNetworkImage,
               backgroundColor: backgroundColor,
-              overlayColor: dark ? ZColors.light : ZColors.dark,
+              overlayColor: null, 
             ),
 
             /// Category Name

@@ -33,7 +33,7 @@ class ZAppBar extends StatelessWidget implements PreferredSizeWidget {
         automaticallyImplyLeading: false,
         leading: showBackArrow
             ? IconButton(
-                onPressed: () => Get.back(),
+                onPressed: () => Navigator.of(context).pop(),
                 icon: Icon(
                   Iconsax.arrow_left,
                   color: dark ? ZColors.white : ZColors.dark,

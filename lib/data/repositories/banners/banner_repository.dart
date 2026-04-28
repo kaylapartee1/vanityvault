@@ -28,4 +28,17 @@ class BannerRepository extends GetxController {
       throw 'Something went wrong. Please try again!';
     }
   }
+  Future<void> uploadDummyData(List<BannerModel> banners) async {
+  try {
+    for (var banner in banners) {
+      await _db.collection('Banners').add(banner.toJson());
+    }
+  } on FirebaseException catch (e) {
+    throw ZFirebaseException(e.code).message;
+  } on PlatformException catch (e) {
+    throw ZPlatformException(e.code).message;
+  } catch (e) {
+    throw 'Something went wrong. Please try again.';
+  }
+  }
 }

@@ -11,6 +11,7 @@ import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../controllers/product/product_controller.dart';
 import '../all_products/all_products.dart';
+import '../search/search_screen.dart';
 import 'widgets/home_app_bar.dart';
 import 'widgets/home_categories.dart';
 import 'widgets/promo_slider.dart';
@@ -27,19 +28,23 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           children: [
             /// Header
-            const ZPrimaryHeaderContainer(
+            ZPrimaryHeaderContainer(
               child: Column(
                 children: [
                   /// AppBar
-                  ZHomeAppBar(),
-                  SizedBox(height: ZSizes.spaceBtwSections),
+                  const ZHomeAppBar(),
+                  const SizedBox(height: ZSizes.spaceBtwSections),
 
                   /// SearchBar
-                  ZSearchContainer(text: 'Search in Store', showBorder: false),
-                  SizedBox(height: ZSizes.spaceBtwSections),
-
+                  /// SearchBar
+                  ZSearchContainer(
+                    text: 'Search in Store', 
+                    showBorder: false,
+                    onTap: () => Get.to(() => SearchScreen()),
+                  ),
+                  const SizedBox(height: ZSizes.spaceBtwSections),
                   /// Categories
-                  Padding(
+                  const Padding(
                     padding: EdgeInsets.only(left: ZSizes.defaultSpace),
                     child: Column(
                       children: [
@@ -56,7 +61,7 @@ class HomeScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: ZSizes.spaceBtwSections),
+                  const SizedBox(height: ZSizes.spaceBtwSections),
                 ],
               ),
             ),

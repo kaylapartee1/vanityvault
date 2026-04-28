@@ -17,6 +17,7 @@ import '../../controllers/category_controller.dart';
 import '../all_brands/all_brands.dart';
 import '../all_brands/brand_products.dart';
 import 'widgets/category_tab.dart';
+import '../search/search_screen.dart';
 
 class StoreScreen extends StatelessWidget {
   const StoreScreen({super.key});

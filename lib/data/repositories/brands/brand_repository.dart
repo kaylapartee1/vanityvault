@@ -32,16 +32,14 @@ class BrandRepository extends GetxController {
   /// Get Brands For Category
   Future<List<BrandModel>> getBrandsForCategory(String categoryId) async {
     try {
-      // Query to get all documents where categoryId matches the provided categoryId
+      print('Getting brands for category: $categoryId');
       QuerySnapshot brandCategoryQuery = await _db.collection('BrandCategory').where('categoryId', isEqualTo: categoryId).get();
-
-      // Extract brandIds from the documents
+      print('BrandCategory docs found: \${brandCategoryQuery.docs.length}');
       List<String> brandIds = brandCategoryQuery.docs.map((documentSnapshot) => documentSnapshot['brandId'] as String).toList();
-
-      // Query to get all documents where the brandId is in the list of brandIds, FieldPath.documentId to query documents in Collection
+      print('Brand IDs: \$brandIds');
+      if (brandIds.isEmpty) return [];
       final brandsQuery = await _db.collection('Brands').where(FieldPath.documentId, whereIn: brandIds).limit(2).get();
-
-      // Extract brand names or other relevant data from the documents
+      print('Brands found: \${brandsQuery.docs.length}');
       List<BrandModel> brands = brandsQuery.docs.map((documentSnapshot) => BrandModel.fromSnapshot(documentSnapshot)).toList();
 
       return brands;
@@ -53,6 +51,20 @@ class BrandRepository extends GetxController {
       throw ZPlatformException(e.code).message;
     } catch (e) {
       throw 'Something went wrong. Please try again!';
+    }
+  }
+
+  Future<void> uploadDummyData(List<BrandModel> brands) async {
+    try {
+      for (var brand in brands) {
+        await _db.collection('Brands').doc(brand.id).set(brand.toJson());
+      }
+    } on FirebaseException catch (e) {
+      throw ZFirebaseException(e.code).message;
+    } on PlatformException catch (e) {
+      throw ZPlatformException(e.code).message;
+    } catch (e) {
+      throw 'Something went wrong. Please try again.';
     }
   }
 }
