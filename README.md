@@ -1,89 +1,94 @@
-# zedx_ecommerce
+# Vanity Vault
 
-ZedX ECommerce is a comprehensive Flutter-based mobile application designed to provide a seamless shopping experience. It integrates various features, all backed by Firebase for real-time data handling and storage.
+## Background
+
+Vanity Vault is a mobile e-commerce application developed as a capstone project for the Master of Science in Software Engineering program at Grand Canyon University. The application is designed to complement a smart, on-campus beauty supply vending machine serving college women. It provides students with a convenient digital interface to browse a curated catalog of beauty, hair, sports, and personal care products, reserve items in advance, and complete checkout from their smartphones before arriving at the machine for pickup.
+
+The project was initiated to address a practical gap on college campuses where students have limited time between classes and restricted access to off-campus retail stores. Vanity Vault bridges the gap between digital browsing and physical vending by combining the accessibility of a vending machine with the planning capability of a mobile commerce platform. The application was developed following Agile Scrum methodology across six structured milestones aligned with the Software Development Life Cycle.
+
+## Technology Stack
+
+- Flutter 3.41.7, Dart 3.11.4
+- Google Firebase (Authentication, Firestore, Cloud Storage)
+- GetX for state management
+- Xcode 26.4, iOS Simulator iPhone 15 Pro Max iOS 17.5
+- Git and GitHub for version control
 
 ## Features
 
-- Firebase & Flutter Integration for Cross-Platform Excellence
-- Flexible State Management with getX
-- Cross-Platform Brilliance on Android and iOS
-- Material 3 Design for Modern Aesthetics
-- Versatile Product Handling for Diverse eCommerce Scenarios
-- Feature-First Folder Structure for Code Organization
-- Dynamic Layout Options for Visual Appeal
-- Wishlist, Favorites, and User Engagement
-- Multi-Authentication Options for Seamless Onboarding
-- Animated Onboarding Screens for Captivating Introductions
-- Sales and Discounts Showcase
-- Clean and Commented Code for Easy Collaboration
-- Reusable Widgets for Accelerated Workflow
-- Comprehensive Commerce Flow
-- Categories and Subcategories Organization
-- Error Handling and Logging for a Smooth User Experience
+- User registration and login via email and password
+- Google Sign-In authentication
+- Three-page onboarding flow for first-time users
+- Product catalog organized by four categories: Beauty, Hair, Sports, and On-the-Go
+- Keyword-based product search
+- Product detail view with name, description, pricing, and brand
+- Shopping cart with add, remove, and quantity management
+- Wishlist for saving products
+- User profile and account management
+- Saved shipping address management
+- Order history viewing
+- Promotional banner carousel on the home screen
+- Featured brands display on the store screen
 
-## Screenshots
+## Approach to Implementation
 
-Below are some screenshots showcasing the app's UI and functionality:
+The application was built using Flutter and Dart for cross-platform mobile delivery, with Firebase serving as the complete backend infrastructure. The codebase follows a modular architecture separating concerns across authentication, catalog, cart, orders, and account management features. GetX was used for state management, dependency injection, and navigation throughout the application.
 
-![Light Mode](/screenshots/Light-mode-all-screens-image-try-high-res-web-final-scaled-1.jpeg)
-![Dark Mode](/screenshots/Dark-mode-all-screens-image-final-web-scaled-1.jpeg)
-![Splash Screen](/screenshots/01-Splash-Screen.jpeg)
-![Onboarding](/screenshots/02-Onboarding.jpeg)
-![Login](/screenshots/03-Login.jpeg)
-![Register](/screenshots/04-Register.jpeg)
-![Verify Email Success](/screenshots/05-Verify-Email-Success.jpeg)
-![Settings](/screenshots/06-Settings.jpeg)
-![Profile](/screenshots/07-Profile.jpeg)
-![Forget Reset](/screenshots/08-Forget-Reset.jpeg)
-![Home-Screen](/screenshots/09-Home-Screen.jpeg)
-![Store](/screenshots/10-store.jpeg)
-![Product Details](/screenshots/11-product-detail.jpeg)
-![Cart](/screenshots/13-Cart.jpeg)
-![CHECKOUT](/screenshots/14-CHECKOUT.jpeg)
-![Orders](/screenshots/15-Orders.jpeg)
-![Sub-Categories](/screenshots/16-subcategories.jpeg)
-![Brands](/screenshots/17-Brands.jpeg)
+Development began with cloning an open-source Flutter e-commerce template as a structural reference, which was then substantially adapted and modified to reflect the specific concept, features, and requirements of Vanity Vault. Modifications included restructuring the navigation flow, integrating a new Firebase project, customizing the user interface, creating Vanity Vault-branded product data, and implementing a Load Data feature to seed the Firestore database.
 
-## Installation
+## Prerequisites
 
-1. Clone the repository:
+- Flutter SDK 3.41.7 or later
+- Dart 3.11.4 or later
+- Xcode 14 or later
+- CocoaPods
+- A Firebase project with Authentication, Firestore, and Storage enabled
 
-    ```bash
-    git clone https://github.com/zedki7/zedx_ecommerce.git
-    ```
+## Setup and Installation
 
-2. Navigate to the project directory:
+Step 1 - Clone the repository:
+git clone https://github.com/kaylapartee1/vanityvault.git
+cd vanityvault
 
-    ```bash
-    cd zedx_ecommerce
-    ```
+Step 2 - Install Flutter dependencies:
+flutter pub get
 
-3. Install the dependencies:
+Step 3 - Install iOS dependencies:
+cd ios
+pod install
+cd ..
 
-    ```bash
-    flutter pub get
-    ```
+Step 4 - Configure Firebase:
+Create a new Firebase project at https://console.firebase.google.com
+Enable Email/Password and Google Sign-In under Authentication
+Create a Firestore database in test mode
+Download the GoogleService-Info.plist file and place it in the ios/Runner directory
+Run: flutterfire configure
 
-4. Run the app:
+Step 5 - Add your REVERSED_CLIENT_ID:
+Open ios/Runner/Info.plist
+Find the REVERSED_CLIENT_ID URL scheme and replace it with the value from your GoogleService-Info.plist
 
-    ```bash
-    flutter run
-    ```
+Step 6 - Run the application:
+flutter run
 
-## Contributing
+Step 7 - Seed the database:
+Once the app is running, log in or create an account
+Navigate to Profile then Settings then Load Data
+Tap Load Data to populate Firestore with product and category data
 
-Contributions are welcome! Here's how you can contribute to the project:
+## Known Issues
 
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes and commit them.
-4. Push your changes to your forked repository.
-5. Submit a pull request.
+- Product images currently use placeholder URLs
+- Checkout and payment processing are not yet implemented
+- Real-time vending machine inventory synchronization is planned for a future iteration
 
-## Acknowledgments
+## Repository
 
-This project was developed by following a tutorial playlist on YouTube. It serves as a practical application of the concepts and techniques demonstrated in the series. We highly recommend checking out the tutorial for a comprehensive understanding of the development process and the technologies used in this project.
+https://github.com/kaylapartee1/vanityvault
 
-For those interested, you can find the tutorial playlist here: [YouTube Tutorial Playlist](https://www.youtube.com/playlist?list=PL5jb9EteFAOAusKTSuJ5eRl1BapQmMDT6).
+## Developer
 
-Special thanks to the creator of the tutorial for providing such valuable resources to the developer community.
+Kayla Partee
+Master of Science in Software Engineering
+Grand Canyon University
